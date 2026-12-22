@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeddah & Dubái · Guía de Arquitectura, Arte y Viaje (26 Dic – 2 Ene)</title>
+  <meta name="description" content="Guía interactiva de viaje en dos páginas: Jeddah (26–29 dic) y Dubái (29 dic – 2 ene) con mapa interactivo de proximidad, arquitectura y arte contemporáneo." />
+  <meta name="theme-color" content="#f6f2eb" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="portal">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <span class="brand-text">JEDDAH <span class="brand-amp">&amp;</span> DUBÁI</span>
+        <span class="brand-dates">26 DIC — 2 ENE</span>
+      </a>
+
+      <nav class="city-switcher" aria-label="Elegir destino">
+        <a href="index.html" class="city-tab active">Inicio</a>
+        <a href="jeddah.html" class="city-tab">Jeddah <span class="tab-sub">26–29 Dic</span></a>
+        <a href="dubai.html" class="city-tab">Dubái <span class="tab-sub">29 Dic–2 Ene</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-pill" type="button" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">
+          <span id="theme-icon">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero portal-hero">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="container">
+        <div class="portal-intro">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            CUADERNO DE VIAJE · ARQUITECTURA, ARTE &amp; CULTURA · 2026–2027
+          </div>
+          <h1>Elige tu destino y explora el mapa</h1>
+          <p class="hero-lead">
+            Cada ciudad tiene su propia página independiente encabezada por su <strong>mapa interactivo con todos los sitios localizados</strong> y cálculo automático de distancias entre puntos, además de fichas arquitectónicas, itinerario día a día y consejos prácticos.
+          </p>
+        </div>
+
+        <div class="portal-cards">
+          <a href="jeddah.html" class="portal-card portal-card-jeddah">
+            <div class="portal-card-top">
+              <span class="badge badge-city-jeddah">PARADA 01 · ARABIA SAUDÍ</span>
+              <span class="mono-label">26 — 29 DICIEMBRE</span>
+            </div>
+            <h2>Jeddah</h2>
+            <p>
+              Piedra de coral y <em>rawashin</em> en Al-Balad (UNESCO), Hayy Jameel (Serie Architects), brutalismo climático de SOM (NCB Tower &amp; Hajj Terminal), esculturas de Moore y Miró junto al Mar Rojo y snorkel en Bayada Island.
+            </p>
+            <div class="portal-stats">
+              <span><strong>18</strong> sitios en mapa</span>
+              <span><strong>3</strong> noches</span>
+              <span><strong>20–28 °C</strong></span>
+            </div>
+            <div class="portal-card-cta">
+              Abrir mapa y guía de Jeddah →
+            </div>
+          </a>
+
+          <a href="dubai.html" class="portal-card portal-card-dubai">
+            <div class="portal-card-top">
+              <span class="badge badge-city-dubai">PARADA 02 · EMIRATOS ÁRABES</span>
+              <span class="mono-label">29 DIC — 2 ENERO</span>
+            </div>
+            <h2>Dubái</h2>
+            <p>
+              Museum of the Future, The Opus (Zaha Hadid), Alserkal Avenue &amp; Concrete (OMA), Jameel Arts Centre, One Za'abeel, Expo City (Calatrava), Al Fahidi, safari en el desierto y especial Fin de Año 2027.
+            </p>
+            <div class="portal-stats">
+              <span><strong>23</strong> sitios en mapa</span>
+              <span><strong>4</strong> noches</span>
+              <span><strong>Fin de Año 🎆</strong></span>
+            </div>
+            <div class="portal-card-cta">
+              Abrir mapa y guía de Dubái →
+            </div>
+          </a>
+        </div>
+
+        <div class="alert-banner" role="note" style="margin-top:1.75rem">
+          <div class="alert-badge">AVISO DIC 2026</div>
+          <p>
+            <strong>teamLab Borderless Jeddah</strong> tiene un cierre temporal programado hasta el <strong>1 de enero de 2027</strong>. Conviene verificar su web antes de ir; en la página de Jeddah destacamos las mejores alternativas culturales a pocos minutos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architectural Threads Section -->
+    <section id="hilos" class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-label">CURADURÍA DEL VIAJE</span>
+            <h2>Tres hilos arquitectónicos que conectan Jeddah y Dubái</h2>
+          </div>
+          <p class="section-desc">
+            Más allá de visitar dos ciudades por separado, este viaje traza una conversación directa entre los mismos estudios de arquitectura, instituciones artísticas y soluciones climáticas vernáculas.
+          </p>
+        </div>
+
+        <div class="threads-grid" id="threads-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">◈</span>
+          <span class="brand-text">JEDDAH <span class="brand-amp">&amp;</span> DUBÁI</span>
+        </div>
+        <p class="footer-note">Guía personal de viaje · 26 diciembre 2026 – 2 enero 2027 · Especial Arquitectura &amp; Arte.</p>
+      </div>
+      <div class="footer-links">
+        <a href="jeddah.html">Jeddah (26–29 Dic)</a>
+        <a href="dubai.html">Dubái (29 Dic–2 Ene)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

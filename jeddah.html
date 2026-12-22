@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f2eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Jeddah (26–29 Dic) · Mapa & Guía</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="app-body" data-page="city" data-city-page="jeddah">
+  <!-- Compact Mobile-First App Bar -->
+  <header class="app-header">
+    <a href="index.html" class="app-home-btn" aria-label="Inicio" title="Inicio">◈</a>
+
+    <nav class="city-switcher" aria-label="Cambiar de ciudad">
+      <a href="jeddah.html" class="city-tab active">Jeddah <span class="tab-sub">26–29</span></a>
+      <a href="dubai.html" class="city-tab">Dubái <span class="tab-sub">29–2</span></a>
+    </nav>
+
+    <div class="header-actions">
+      <span id="offline-pill" class="offline-pill hidden">Sin red</span>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Cambiar tema">
+        <span id="theme-icon">☾</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main App Shell: Full-bleed Map + Switchable Panels -->
+  <div class="app-shell">
+    <!-- MAP VIEW (Default visible on mobile, always visible left pane on desktop) -->
+    <section id="view-map" class="app-view map-view active" aria-label="Mapa de Jeddah">
+      <!-- Floating Filter Strip over Map -->
+      <div class="map-floating-top">
+        <div class="category-chips-scroll" id="category-chips" role="group" aria-label="Filtrar mapa por categoría">
+          <button class="cat-chip active" data-category="all" type="button">Todo</button>
+          <button class="cat-chip" data-category="arquitectura" type="button">🏛 Arq</button>
+          <button class="cat-chip" data-category="arte" type="button">🎨 Arte</button>
+          <button class="cat-chip" data-category="cultura" type="button">🕌 Cultura</button>
+          <button class="cat-chip" data-category="gratis" type="button">🧭 Gratis/Local</button>
+          <button class="cat-chip" data-category="aventura" type="button">🌊 Mar</button>
+          <button class="cat-chip" data-category="gastronomia" type="button">🍽 Food</button>
+          <button class="cat-chip" data-category="compras" type="button">🛍 Zocos</button>
+          <button class="cat-chip chip-special" id="chip-arch-art" type="button">★ Arq+Arte</button>
+          <button class="cat-chip chip-special" id="chip-favs" type="button">★ Favs (<span id="fav-count">0</span>)</button>
+        </div>
+      </div>
+
+      <!-- Fullscreen Leaflet Map -->
+      <div id="travel-map" role="region" aria-label="Mapa interactivo de todos los sitios de Jeddah"></div>
+
+      <!-- Floating Map Controls (Home + GPS + Fit All) -->
+      <div class="map-floating-controls">
+        <button id="home-btn" class="map-fab" type="button" title="Mi alojamiento (Sierra Village)" aria-label="Centrar en mi alojamiento">
+          🏠
+        </button>
+        <button id="gps-btn" class="map-fab" type="button" title="Mi ubicación actual (GPS)" aria-label="Mi ubicación actual">
+          📍
+        </button>
+        <button id="fit-all-btn" class="map-fab" type="button" title="Ver todos los puntos" aria-label="Ver todos los puntos">
+          ⌖
+        </button>
+      </div>
+
+      <!-- Active Distance Origin Banner (when a place or GPS is selected) -->
+      <div id="origin-banner" class="origin-banner hidden">
+        <span id="origin-banner-text"></span>
+        <button id="clear-origin-btn" type="button">✕</button>
+      </div>
+
+      <!-- Bottom Pin Preview Card (appears when tapping a pin) -->
+      <div id="map-preview-card" class="map-preview-card hidden" role="region" aria-label="Detalle del punto seleccionado">
+        <button id="preview-close-btn" class="preview-close" type="button" aria-label="Cerrar tarjeta">✕</button>
+        <div id="map-preview-content"></div>
+      </div>
+    </section>
+
+    <!-- SIDE / TAB PANELS -->
+    <div class="app-panels">
+      <!-- Desktop Panel Switcher -->
+      <div class="desktop-panel-tabs" role="tablist">
+        <button class="panel-tab active" data-tab="places" type="button">📍 Lugares (<span id="places-tab-count">0</span>)</button>
+        <button class="panel-tab" data-tab="plan" type="button">📅 Plan 26–29</button>
+        <button class="panel-tab" data-tab="guide" type="button">ℹ Guía Jeddah</button>
+      </div>
+
+      <!-- TAB 2: PLACES & PROXIMITY LIST -->
+      <section id="view-places" class="app-view panel-view active-desktop" aria-label="Lista de sitios y proximidad">
+        <div class="panel-sticky-bar">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="Buscar lugar, arquitecto (SOM, Serie...)..." aria-label="Buscar en Jeddah" />
+          </div>
+          <div class="panel-meta-row">
+            <span id="results-count" class="mono-label"></span>
+            <button id="reset-filters" class="text-btn hidden" type="button">Limpiar filtros</button>
+          </div>
+          <div id="proximity-hint" class="proximity-hint">
+            Toca un punto en el mapa o pulsa 📍 GPS para ordenar por cercanía.
+          </div>
+        </div>
+
+        <div id="places-list" class="mobile-places-list"></div>
+      </section>
+
+      <!-- TAB 3: ITINERARY -->
+      <section id="view-plan" class="app-view panel-view" aria-label="Itinerario Jeddah">
+        <div class="panel-pad">
+          <div class="panel-heading">
+            <span class="mono-label">JEDDAH · 26 — 29 DIC</span>
+            <h2>Itinerario por zonas</h2>
+          </div>
+
+          <div class="itinerary-progress-bar">
+            <div class="progress-text">
+              <span class="mono-label">PROGRESO</span>
+              <span id="itinerary-progress-label" class="mono-label">0 / 0</span>
+            </div>
+            <div class="progress-track">
+              <div id="itinerary-progress-fill" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="day-tabs" id="day-tabs" role="tablist"></div>
+          <div id="day-detail" class="day-detail-card" role="tabpanel"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PRACTICAL GUIDE -->
+      <section id="view-guide" class="app-view panel-view" aria-label="Guía práctica de Jeddah">
+        <div class="panel-pad">
+          <div class="panel-heading">
+            <span class="mono-label">LOGÍSTICA JEDDAH</span>
+            <h2>Guía práctica &amp; avisos</h2>
+          </div>
+
+          <div class="alert-banner" role="note" style="margin-bottom:1rem">
+            <div class="alert-badge">AVISO DIC 2026</div>
+            <p>
+              <strong>teamLab Borderless Jeddah</strong> tiene un cierre temporal programado desde mediados de noviembre de 2026 hasta el <strong>1 de enero de 2027</strong>. Revisa su web oficial antes de ir; justo al lado tienes el <em>Red Sea Museum</em>, <em>Al-Balad</em> y la <em>NCB Tower</em>.
+            </p>
+          </div>
+
+          <div class="guide-cards">
+            <article class="practical-card offline-card">
+              <h3>✈ Modo sin internet &amp; Ahorro de datos</h3>
+              <p>Toda la guía, fichas, distancias, favoritos y GPS funcionan <strong>sin gastar datos</strong>. Pulsa este botón estando en Wi-Fi para guardar el mapa base de Jeddah en tu móvil (~2 MB).</p>
+              <button id="cache-map-btn" class="btn btn-primary" type="button" style="width:100%; margin-top:0.65rem">
+                ⬇ Guardar mapa de Jeddah offline (Wi-Fi)
+              </button>
+              <div id="cache-map-status" class="mono-label" style="margin-top:0.5rem"></div>
+            </article>
+            <article class="practical-card">
+              <h3>🚕 Transporte en Jeddah</h3>
+              <p>Jeddah se extiende ~30 km por la costa. Usa <strong>Uber</strong> o <strong>Careem</strong> (muy rápidos y baratos). Agrupa el sur (Al-Balad, NCB, Red Sea Museum) y el norte (Hayy Jameel, Mezquita Flotante, Obhur).</p>
+            </article>
+            <article class="practical-card">
+              <h3>☀ Clima &amp; Horarios</h3>
+              <p><strong>20–28 °C</strong> en diciembre: perfecto para caminar y hacer snorkel en Bayada Island. El viernes por la mañana muchas tiendas y galerías (como Athr) abren a partir de las 14:00–16:00.</p>
+            </article>
+            <article class="practical-card">
+              <h3>💳 Pagos &amp; Vestimenta</h3>
+              <p>Se paga casi todo con tarjeta / Apple Pay / Google Pay. Lleva algo de efectivo en <strong>SAR</strong> para Souq Al-Alawi. En Al-Balad y mezquitas lleva ropa cómoda que cubra hombros y rodillas.</p>
+            </article>
+            <a href="dubai.html" class="btn btn-primary" style="width:100%; margin-top:0.5rem">
+              Siguiente destino: Dubái (29 Dic – 2 Ene) →
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" aria-label="Navegación inferior">
+    <button class="bnav-btn active" data-mobile-tab="map" type="button">
+      <span class="bnav-icon">🗺</span>
+      <span class="bnav-label">Mapa</span>
+    </button>
+    <button class="bnav-btn" data-mobile-tab="places" type="button">
+      <span class="bnav-icon">📍</span>
+      <span class="bnav-label">Lugares</span>
+    </button>
+    <button class="bnav-btn" data-mobile-tab="plan" type="button">
+      <span class="bnav-icon">📅</span>
+      <span class="bnav-label">Plan</span>
+    </button>
+    <button class="bnav-btn" data-mobile-tab="guide" type="button">
+      <span class="bnav-icon">ℹ</span>
+      <span class="bnav-label">Guía</span>
+    </button>
+  </nav>
+
+  <!-- Place Detail Modal -->
+  <div id="place-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Cerrar detalle">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

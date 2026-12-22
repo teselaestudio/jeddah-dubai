@@ -1,0 +1,18 @@
+{
+  "name": "Jeddah & Dubái · Guía Offline",
+  "short_name": "Jeddah & Dubái",
+  "description": "Guía offline de arquitectura, arte y mapas interactivos para Jeddah (26–29 Dic) y Dubái (29 Dic – 2 Ene).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f2eb",
+  "theme_color": "#f6f2eb",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
